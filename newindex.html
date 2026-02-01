@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laura, Will You Be My Valentine?</title>
+
+<style>
+body {
+  background: linear-gradient(#ffd6e8, #fff);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatDown linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  z-index: 5;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d79;
+  color: white;
+}
+
+#no {
+  position: absolute;
+  background: #ddd;
+}
+
+#celebrate {
+  display: none;
+  margin-top: 25px;
+  font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="loveSong" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c8a4b9e6a.mp3?filename=romantic-ambient-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <h1 id="question">💖 Laura, will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div id="celebrate">
+    🎉 YAY!!! Laura is officially my Valentine!!! 😘💘
+  </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const celebrate = document.getElementById("celebrate");
+const song = document.getElementById("loveSong");
+
+// dodge button
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 60 - 30;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// YES CLICK
+yesBtn.addEventListener("click", () => {
+  document.getElementById("question").innerText =
+    "Laura is my Valentine!!! 💘";
+
+  celebrate.style.display = "block";
+
+  song.volume = 0.6;
+  song.play();
+
+  startHearts();
+});
+
+// Floating hearts generator
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = ["💖","💕","💘","❤️","😍"][Math.floor(Math.random()*5)];
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = 3 + Math.random() * 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
